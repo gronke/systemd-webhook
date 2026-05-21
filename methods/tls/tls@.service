@@ -1,0 +1,18 @@
+[Unit]
+Description=systemd-webhook (tls) handler on %i
+Requires=tls@%i.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/systemd-webhook/methods/tls/tls.sh
+StandardError=journal
+LoadCredentialEncrypted=TLS_HOST_KEY:/etc/credstore.encrypted/systemd-webhook.tls-host-key
+LoadCredential=TLS_TRUSTED_CA:/etc/systemd-webhook/trusted-ca.pem
+Environment=HOOK=/usr/local/libexec/systemd-webhook/examples/echo/echo.sh
+# Set TLS_TRUSTED_CLIENTS to a space-separated CN/SAN allowlist to pin peers,
+# e.g.: Environment=TLS_TRUSTED_CLIENTS=alice.example.org bob.example.org
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6

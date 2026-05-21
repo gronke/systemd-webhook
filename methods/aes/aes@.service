@@ -1,0 +1,18 @@
+[Unit]
+Description=systemd-webhook (aes) handler %i
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/systemd-webhook/methods/aes/aes.sh
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+LoadCredentialEncrypted=AES_SECRET:/etc/credstore.encrypted/systemd-webhook.aes-secret
+Environment=AES_ALGORITHM=256
+Environment=HOOK=/usr/local/libexec/systemd-webhook/examples/echo/echo.sh
+RuntimeMaxSec=30s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6

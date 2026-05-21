@@ -1,0 +1,16 @@
+[Unit]
+Description=systemd-webhook (plain) handler %i
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/systemd-webhook/methods/plain/plain.sh
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+Environment=HOOK=/usr/local/libexec/systemd-webhook/examples/echo/echo.sh
+RuntimeMaxSec=30s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6

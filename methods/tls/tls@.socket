@@ -1,0 +1,10 @@
+[Unit]
+Description=systemd-webhook (tls) listening on TCP port %i
+
+[Socket]
+ListenStream=%i
+Accept=no
+BindIPv6Only=both
+
+[Install]
+WantedBy=sockets.target
